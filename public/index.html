@@ -744,15 +744,35 @@ function filterContent(type){
     scrollToResults();
 }
 function scrollToResults(){ setTimeout(function(){ var grid=document.getElementById('browseAllSection'); if(grid) grid.scrollIntoView({behavior:'smooth',block:'start'}) }, 200); }
+
 function renderFiltered(title,items){
-    document.getElementById('browseAllSection').style.display='block';
+    var section = document.getElementById('browseAllSection');
+    section.style.display = 'block';
     document.getElementById('browseAllTitle').innerText = title;
-    visibleRows = 2;
-    renderGrid(items);
+    visibleRows = 2; // reset rows
+    renderGrid(items); // pass items to grid
+    
+    // Hide other sections so search results are clear
+    document.querySelector('.hero-section').style.display = 'none';
+    var allSections = document.querySelectorAll('.section');
+    allSections.forEach(function(sec){
+        if(sec.id !== 'browseAllSection' && sec.id !== 'newsHomeSection') {
+            sec.style.display = 'none';
+        }
+    });
 }
+
 function searchMovies(){
     var t = document.getElementById('searchInput').value.toLowerCase().trim();
-    if(!t){ loadAllContent(); document.getElementById('browseAllSection').style.display='none'; return; }
+    if(!t){ 
+        // Restore original view
+        document.getElementById('browseAllSection').style.display = 'none';
+        document.querySelector('.hero-section').style.display = 'flex';
+        var allSections = document.querySelectorAll('.section');
+        allSections.forEach(function(sec){ sec.style.display = 'block'; });
+        loadAllContent(); 
+        return; 
+    }
     var f = allContents.filter(function(c){
         return c.title.toLowerCase().indexOf(t)!==-1||
                (c.category||'').toLowerCase().indexOf(t)!==-1||
