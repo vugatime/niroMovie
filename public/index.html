@@ -230,6 +230,18 @@
 .custom-fullscreen-btn{position:absolute;bottom:15px;right:15px;background:rgba(0,0,0,0.7);border:none;color:#fff;font-size:1.5rem;cursor:pointer;z-index:10;border-radius:8px;padding:6px 10px;display:flex;align-items:center;justify-content:center}
 .custom-fullscreen-btn:hover{background:rgba(0,0,0,0.9)}
 
+/* ===== NEW: TMDB INFO SECTIONS (isolated, does not affect existing) ===== */
+.tmdb-row{display:flex;gap:0.9rem;overflow-x:auto;scroll-behavior:smooth;padding-bottom:0.5rem;-ms-overflow-style:none;scrollbar-width:none}
+.tmdb-row::-webkit-scrollbar{display:none}
+.tmdb-info-card{min-width:140px;width:140px;flex-shrink:0;cursor:pointer;transition:var(--trans)}
+.tmdb-info-card:hover{transform:translateY(-4px)}
+.tmdb-info-poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--bg3);border:1px solid var(--border);transition:var(--trans);display:block}
+.tmdb-info-card:hover .tmdb-info-poster{border-color:var(--accent)}
+.tmdb-info-title{font-size:0.78rem;font-weight:600;color:var(--text);margin-top:0.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmdb-info-meta{font-size:0.7rem;color:var(--accent);font-weight:700}
+.tmdb-empty{color:var(--text3);font-size:0.85rem;padding:0.5rem 0}
+/* ===== END NEW ===== */
+
 /* RESPONSIVE */
 @media(max-width:1024px){
     .grid-5{grid-template-columns:repeat(4,1fr)}
@@ -333,6 +345,15 @@
     <div class="movies-row" id="rowLatest"></div>
 </div>
 
+<!-- ===== NEW: TMDB TRENDING (inserted after Latest Added) ===== -->
+<div class="section" id="tmdbTrendingSection" style="display:none">
+    <div class="section-head">
+        <h2>🔥 Trending This Week</h2>
+    </div>
+    <div class="tmdb-row" id="tmdbTrendingRow"></div>
+</div>
+<!-- ===== END NEW ===== -->
+
 <!-- LATEST SERIES (Grid) -->
 <div class="section">
     <div class="section-head">
@@ -342,6 +363,15 @@
     <div class="grid-5" id="gridSeries"></div>
 </div>
 
+<!-- ===== NEW: TMDB UPCOMING (inserted after Latest Series) ===== -->
+<div class="section" id="tmdbUpcomingSection" style="display:none">
+    <div class="section-head">
+        <h2>📅 Upcoming Releases</h2>
+    </div>
+    <div class="tmdb-row" id="tmdbUpcomingRow"></div>
+</div>
+<!-- ===== END NEW ===== -->
+
 <!-- LATEST MOVIES (Grid) -->
 <div class="section">
     <div class="section-head">
@@ -350,6 +380,15 @@
     </div>
     <div class="grid-5" id="gridMovies"></div>
 </div>
+
+<!-- ===== NEW: TMDB TV PREMIERES (inserted after Latest Movies) ===== -->
+<div class="section" id="tmdbTvSection" style="display:none">
+    <div class="section-head">
+        <h2>📺 TV Premieres This Week</h2>
+    </div>
+    <div class="tmdb-row" id="tmdbTvRow"></div>
+</div>
+<!-- ===== END NEW ===== -->
 
 <!-- CATEGORIES -->
 <div class="section">
@@ -451,7 +490,6 @@
 <div class="modal-overlay" id="contactModal"><div class="modal-box-sm"><div class="modal-header"><h2>Contact Us</h2><span class="close-btn" onclick="closeModal('contactModal')">&times;</span></div><div style="padding:1.5rem"><p style="font-size:0.95rem;margin-bottom:1rem">We'd love to hear from you! Reach out for any inquiries, feedback, or support. Our team is here to help.</p><p style="color:var(--text2);font-size:0.9rem"><strong>Email:</strong> info@niromovie.site<br><strong>Phone:</strong> +250 795 064 502</p><button class="cta-btn cta-stream" onclick="window.open('https://wa.me/250795064502','_blank')" style="width:100%;margin-top:1rem"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</button></div></div></div>
 <div class="modal-overlay" id="privacyModal"><div class="modal-box-sm"><div class="modal-header"><h2>Privacy Policy</h2><span class="close-btn" onclick="closeModal('privacyModal')">&times;</span></div><div style="padding:1.5rem"><p style="line-height:1.6;font-size:0.95rem">At niroMovie, we take your privacy seriously. We only collect minimal information necessary to provide our services, such as your email address for account creation and comments. We do not sell, trade, or share your personal information with third parties. All data is stored securely and used solely to improve your experience on our platform. By using niroMovie, you agree to this privacy policy and our commitment to keeping your information safe.</p></div></div></div>
 <div class="modal-overlay" id="termsModal"><div class="modal-box-sm"><div class="modal-header"><h2>Terms</h2><span class="close-btn" onclick="closeModal('termsModal')">&times;</span></div><div style="padding:1.5rem"><p style="line-height:1.6;font-size:0.95rem">By using niroMovie, you agree to these terms of service. All content provided on this platform is for personal, non-commercial use only. You may stream or download content for your own viewing but redistribution, resale, or public broadcast of any content is strictly prohibited. niroMovie reserves the right to modify or remove content at any time without notice. Users are responsible for maintaining the confidentiality of their account credentials. Any misuse of the platform, including attempts to bypass security measures or access restricted content without authorization, may result in account termination. By continuing to use niroMovie, you acknowledge and accept these terms.</p></div></div></div>
-
 <script>
 // Auto-clean old service worker
 if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(function(regs){for(let r of regs)r.unregister();}); }
@@ -622,6 +660,7 @@ async function loadAllContent(){
             allContents = data; // Use all contents for display, but we filter by accessLevel in render
             renderAll();
             loadAds();
+            loadTMDBData();   // NEW — loads TMDB info sections
         }
     }catch(e){ console.error(e); }
 }
@@ -678,7 +717,7 @@ function renderAll(){
     document.getElementById('catRow').innerHTML=cats.map(function(cat){return'<button class="cat-pill" onclick="filterByCategory(\''+escHtml(cat)+'\')">'+escHtml(cat)+'</button>'}).join('');
     document.getElementById('footerCats').innerHTML=cats.slice(0, 6).map(function(cat){return'<a onclick="filterByCategory(\''+escHtml(cat)+'\')">'+escHtml(cat)+'</a>'}).join('');
 }
-function setupHero(){
+    function setupHero(){
     heroSlideData=allContents.slice().sort(function(a,b){return new Date(b.uploadedAt)-new Date(a.uploadedAt)}).slice(0,3);
     if(heroSlideData.length === 0) return;
     showSlide(0);
@@ -1123,6 +1162,49 @@ function renderTextAdCarousel(ads, container){
 function adCarouselGoTo(i){ var container = document.getElementById('welcomeBarInner'); if (container && container._showSlide) container._showSlide(i); }
 function toggleLoginPassword() { var input = document.getElementById('loginPassword'); var icon = document.querySelector('.password-toggle'); if (input.type === 'password') { input.type = 'text'; icon.textContent = '🔒'; } else { input.type = 'password'; icon.textContent = '👁️'; } }
 function toggleWrapperFullscreen() { var wrapper = document.getElementById('playerWrapper'); if (document.fullscreenElement) { document.exitFullscreen(); } else { wrapper.requestFullscreen(); } }
+
+// ===== NEW: TMDB INFO SECTIONS (isolated) =====
+const TMDB_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwYmJkMTllZjVhODA0ZTFhMzEwMDAyMDBiMzdiYWEwMyIsIm5iZiI6MTc4NTc1OTAxMy43OTEwMDAxLCJzdWIiOiI2YTcwODUyNTc5NDhiYTBmYjEyOGYxMzMiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.9rsjS8aJxQrIrz0xh1RAVW3QL9HevYUhXHyP8Inlu90';
+async function fetchTMDB(endpoint){
+    try{
+        const r = await fetch('https://api.themoviedb.org/3/'+endpoint,{headers:{Authorization:'Bearer '+TMDB_TOKEN}});
+        if(!r.ok) return [];
+        const d = await r.json();
+        return d.results || [];
+    }catch(e){ return []; }
+}
+function renderTMDBRow(items, rowId){
+    const row = document.getElementById(rowId);
+    if(!row) return;
+    if(!items || !items.length){ row.innerHTML = '<div class="tmdb-empty">Nothing to show right now.</div>'; return; }
+    row.innerHTML = items.slice(0,10).map(m=>{
+        const poster = m.poster_path ? 'https://image.tmdb.org/t/p/w300'+m.poster_path : '';
+        const title = m.title || m.name || 'Untitled';
+        const year = (m.release_date || m.first_air_date || '').slice(0,4);
+        const rating = m.vote_average ? '⭐ '+m.vote_average.toFixed(1) : '';
+        const type = (m.media_type === 'tv' || m.first_air_date) ? 'tv' : 'movie';
+        const url = 'https://www.themoviedb.org/'+type+'/'+m.id;
+        return `<div class="tmdb-info-card" onclick="window.open('${url}','_blank')">
+            ${poster ? `<img class="tmdb-info-poster" src="${poster}" loading="lazy" decoding="async" onerror="this.style.background='var(--bg3)';this.removeAttribute('src')">` : '<div class="tmdb-info-poster"></div>'}
+            <div class="tmdb-info-title">${escHtml(title)}</div>
+            <div class="tmdb-info-meta">${rating}${year ? ' · '+year : ''}</div>
+        </div>`;
+    }).join('');
+}
+async function loadTMDBData(){
+    const [trending, upcoming, tv] = await Promise.all([
+        fetchTMDB('trending/movie/week'),
+        fetchTMDB('movie/upcoming'),
+        fetchTMDB('tv/on_the_air')
+    ]);
+    const tSec = document.getElementById('tmdbTrendingSection');
+    const uSec = document.getElementById('tmdbUpcomingSection');
+    const vSec = document.getElementById('tmdbTvSection');
+    if(trending.length){ renderTMDBRow(trending,'tmdbTrendingRow'); tSec.style.display='block'; }
+    if(upcoming.length){ renderTMDBRow(upcoming,'tmdbUpcomingRow'); uSec.style.display='block'; }
+    if(tv.length){ renderTMDBRow(tv,'tmdbTvRow'); vSec.style.display='block'; }
+}
+// ===== END NEW =====
 
 (async function(){
     var p = new URLSearchParams(window.location.search);
