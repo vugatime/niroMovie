@@ -117,20 +117,19 @@
                     <form id="newsForm" enctype="multipart/form-data" onsubmit="event.preventDefault(); return false;">
                         <div class="form-group"><label>Title *</label><input type="text" id="newsTitle" required placeholder="Enter a catchy news title..."></div>
                         
-                        <div class="form-group">
-                            <label>Description (Use the toolbar to format paragraphs, bold text, etc.)</label>
-                            <div class="rich-toolbar" style="margin-bottom: 8px;">
-                                <button type="button" onclick="formatNewsText('bold')" title="Bold"><b>B</b></button>
-                                <button type="button" onclick="formatNewsText('italic')" title="Italic"><i>I</i></button>
-                                <button type="button" onclick="formatNewsText('underline')" title="Underline"><u>U</u></button>
-                                <button type="button" onclick="formatNewsText('h2')" title="Heading">H</button>
-                                <button type="button" onclick="formatNewsText('paragraph')" title="New Paragraph">¶</button>
-                                <button type="button" onclick="formatNewsText('list')" title="Numbered List">1.</button>
-                            </div>
-                            <textarea id="newsDescription" rows="12" style="font-family: monospace; line-height: 1.6;" placeholder="Write your news here. Use the ¶ button to create new paragraphs. You can also paste clean HTML here."></textarea>
-                            <small style="color:var(--text3); display:block; margin-top:0.5rem;">💡 Tip: Use <b>&lt;p&gt;</b> for paragraphs and <b>&lt;br&gt;</b> for line breaks if writing HTML.</small>
-                        </div>
-                        
+                                        <div class="form-group">
+                    <label>Description (Use the toolbar to format paragraphs, bold text, etc.)</label>
+                    <div class="rich-toolbar" style="margin-bottom: 8px;">
+                        <button type="button" onclick="formatNewsText('bold')" title="Bold"><b>B</b></button>
+                        <button type="button" onclick="formatNewsText('italic')" title="Italic"><i>I</i></button>
+                        <button type="button" onclick="formatNewsText('underline')" title="Underline"><u>U</u></button>
+                        <button type="button" onclick="formatNewsText('h2')" title="Heading">H</button>
+                        <button type="button" onclick="formatNewsText('br')" title="Line Break">↵</button>
+                        <button type="button" onclick="formatNewsText('list')" title="Numbered List">1.</button>
+                    </div>
+                    <textarea id="newsDescription" rows="12" style="font-family: monospace; line-height: 1.6;" placeholder="Write your news here. Press the ↵ button to create a new line or paragraph."></textarea>
+                    <small style="color:var(--text3); display:block; margin-top:0.5rem;">💡 Tip: Always press the <b>↵</b> button at the end of a paragraph to create space.</small>
+                </div>                        
                         <div class="form-row">
                             <div class="form-group"><label>Country</label><input type="text" id="newsCountry" value="Rwanda"></div>
                             <div class="form-group"><label>Category</label>
@@ -294,14 +293,14 @@ function formatNewsText(cmd) {
         case 'italic': r = '<i>' + v.substring(s,e) + '</i>'; break;
         case 'underline': r = '<u>' + v.substring(s,e) + '</u>'; break;
         case 'h2': r = '<h2>' + v.substring(s,e) + '</h2>'; break;
-        case 'paragraph': r = '<p>' + v.substring(s,e) + '</p>\n'; break;
+        case 'br': r = '<br><br>'; break; // This forces a paragraph space
         case 'list': r = '<ol>\n  <li>' + v.substring(s,e) + '</li>\n</ol>'; break;
     }
     
     ta.value = v.substring(0, s) + r + v.substring(e);
     ta.focus();
 }
-// =======================================
+    // =======================================
 
 document.getElementById('uploadForm').addEventListener('submit',async function(e){e.preventDefault();var fd=new FormData();var type=document.getElementById('contentType').value;fd.append('type',type);fd.append('title',document.getElementById('uploadTitle').value.trim());fd.append('description',document.getElementById('uploadDescription').value.trim());fd.append('category',document.getElementById('uploadCategory').value);fd.append('year',document.getElementById('uploadYear').value.trim()||'2026');fd.append('director',document.getElementById('uploadDirector').value.trim());fd.append('cast',document.getElementById('uploadCast').value.trim());fd.append('translator',document.getElementById('uploadTranslator').value.trim());fd.append('language',document.getElementById('uploadLanguage').value.trim()||'English');fd.append('country',document.getElementById('uploadCountry').value.trim()||'Rwanda');fd.append('ageRating',document.getElementById('uploadAgeRating').value);fd.append('accessLevel',document.getElementById('uploadAccessLevel').value);fd.append('quality',document.getElementById('uploadQuality').value);fd.append('tags',document.getElementById('uploadTags').value.trim());fd.append('isFeatured',document.getElementById('uploadFeaturedToggle').classList.contains('active')?'true':'false');fd.append('isTrending',document.getElementById('uploadTrendingToggle').classList.contains('active')?'true':'false');var thumbFile=document.getElementById('uploadThumbnail').files[0];if(!thumbFile){showMsg('Thumbnail required!',true);return}fd.append('thumbnail',thumbFile);var trailerFile=document.getElementById('uploadTrailer').files[0];if(trailerFile)fd.append('trailer',trailerFile);if(type==='movie'){var vs=document.getElementById('uploadVideoSource').value;fd.append('videoSource',vs);if(vs==='external'){var el=document.getElementById('uploadExternalLink').value.trim();if(!el){showMsg('Video link required!',true);return}fd.append('externalLink',el)}else{var vf=document.getElementById('uploadVideoFile').files[0];if(!vf){showMsg('Video file required!',true);return}fd.append('video',vf)}fd.append('partAccessLevel',document.getElementById('uploadPartAccessLevel').value)}else{var svs=document.getElementById('uploadSeriesVideoSource').value;fd.append('videoSource',svs);if(svs==='external'){var sel=document.getElementById('uploadSeriesExternalLink').value.trim();if(!sel){showMsg('Video link required!',true);return}fd.append('externalLink',sel)}else{var svf=document.getElementById('uploadSeriesVideoFile').files[0];if(!svf){showMsg('Video file required!',true);return}fd.append('video',svf)}fd.append('seasonNumber',document.getElementById('uploadSeasonNumber').value||'1');fd.append('episodeNumber',document.getElementById('uploadEpisodeNumber').value||'1');fd.append('episodeTitle',document.getElementById('uploadEpisodeTitle').value||'Episode 1');fd.append('partAccessLevel',document.getElementById('uploadEpisodeAccessLevel').value)}var btn=document.querySelector('#uploadForm button[type="submit"]');btn.textContent='Uploading...';btn.disabled=true;try{var res=await fetch(API+'/admin/upload',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});var d=await res.json();if(d.success){showMsg('Uploaded!');document.getElementById('uploadForm').reset();document.getElementById('uploadFeaturedToggle').classList.remove('active');document.getElementById('uploadTrendingToggle').classList.remove('active');loadDashboard();loadManageContent()}else{showMsg(d.error||'Failed',true)}}catch(err){showMsg('Error: '+err.message,true)}btn.textContent='Upload Content';btn.disabled=false});
 async function loadAddpartSelect(){var r=await fetchAuth('/contents');allContents=Array.isArray(r)?r:[];
