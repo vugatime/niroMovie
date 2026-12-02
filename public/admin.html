@@ -1,4 +1,4 @@
-<!-- cache bust v13 - niroMovie rebrand - ad system alignment -->
+<!-- cache bust v14 - niroMovie rebrand - Professional News Editor -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,49 +108,60 @@
         <div class="section" id="uploadSection"><div class="card"><div class="card-header"><h3><span class="material-symbols-outlined">upload</span> Upload New Content</h3></div><div class="card-body"><form id="uploadForm" enctype="multipart/form-data"><div class="form-row"><div class="form-group"><label>Type</label><select id="contentType" onchange="toggleUploadType()"><option value="movie">Movie</option><option value="series">Series</option></select></div><div class="form-group"><label>Title *</label><input type="text" id="uploadTitle" required></div></div><div class="form-group"><label>Description *</label><div class="rich-toolbar"><button type="button" onclick="formatText('bold')"><b>B</b></button><button type="button" onclick="formatText('italic')"><i>I</i></button><button type="button" onclick="formatText('underline')"><u>U</u></button><button type="button" onclick="formatText('h2')">H</button><button type="button" onclick="formatText('center')">C</button></div><textarea id="uploadDescription" rows="3" required></textarea></div><div class="form-row"><div class="form-group"><label>Category</label><select id="uploadCategory"><option>Action</option><option>Comedy</option><option>Drama</option><option>Romance</option><option>Thriller</option><option>Kinyarwanda</option><option>African</option><option>Horror</option><option>Sci-Fi</option><option>Documentary</option><option>Animation</option><option>Adventure</option></select></div><div class="form-group"><label>Year</label><input type="text" id="uploadYear" placeholder="2026"></div></div><div class="form-row"><div class="form-group"><label>Director</label><input type="text" id="uploadDirector"></div><div class="form-group"><label>Cast</label><input type="text" id="uploadCast"></div></div><div class="form-row"><div class="form-group"><label>Translator</label><input type="text" id="uploadTranslator" value="Not translated"></div><div class="form-group"><label>Language</label><input type="text" id="uploadLanguage" value="English"></div></div><div class="form-row"><div class="form-group"><label>Country</label><input type="text" id="uploadCountry" value="Rwanda"></div><div class="form-group"><label>Age Rating</label><select id="uploadAgeRating"><option>G (All Ages)</option><option selected>13+</option><option>16+</option><option>18+</option></select></div></div><div class="form-row"><div class="form-group"><label>Access Level</label><select id="uploadAccessLevel"><option value="free">Free</option><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option><option value="ultimate">Ultimate</option></select></div><div class="form-group"><label>Quality</label><select id="uploadQuality"><option value="480p">480p</option><option value="720p" selected>720p HD</option><option value="1080p">1080p Full HD</option><option value="2K">2K</option><option value="4K">4K Ultra HD</option></select></div></div><div class="form-group"><label>Tags</label><input type="text" id="uploadTags" placeholder="action, rwandan, 2026"></div><div class="form-row"><div class="form-group"><label>Thumbnail *</label><input type="file" id="uploadThumbnail" accept="image/*" required></div><div class="form-group"><label>Trailer (optional)</label><input type="file" id="uploadTrailer" accept="video/*"></div></div><div id="movieUploadFields"><div class="form-group"><label>Video Source</label><select id="uploadVideoSource" onchange="toggleUploadVideoSource()"><option value="external">External Link</option><option value="upload">Upload File</option></select></div><div id="uploadExternalDiv"><div class="form-group"><label>Video Link *</label><input type="text" id="uploadExternalLink"></div></div><div id="uploadFileDiv" style="display:none"><div class="form-group"><label>Video File *</label><input type="file" id="uploadVideoFile" accept="video/*"></div></div><div class="form-group"><label>Part Access Level</label><select id="uploadPartAccessLevel"><option value="free">Free</option><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option><option value="ultimate">Ultimate</option></select></div></div><div id="seriesUploadFields" style="display:none"><div class="form-group"><label>Video Source</label><select id="uploadSeriesVideoSource" onchange="toggleUploadSeriesVideoSource()"><option value="external">External Link</option><option value="upload">Upload File</option></select></div><div id="uploadSeriesExternalDiv"><div class="form-group"><label>Episode 1 Link *</label><input type="text" id="uploadSeriesExternalLink"></div></div><div id="uploadSeriesFileDiv" style="display:none"><div class="form-group"><label>Episode 1 File *</label><input type="file" id="uploadSeriesVideoFile" accept="video/*"></div></div><div class="form-row"><div class="form-group"><label>Season #</label><input type="number" id="uploadSeasonNumber" value="1"></div><div class="form-group"><label>Episode #</label><input type="number" id="uploadEpisodeNumber" value="1"></div><div class="form-group"><label>Episode Title</label><input type="text" id="uploadEpisodeTitle"></div></div><div class="form-group"><label>Episode Access Level</label><select id="uploadEpisodeAccessLevel"><option value="free">Free</option><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option><option value="ultimate">Ultimate</option></select></div></div><div class="toggle-group"><span>Featured</span><div class="toggle-switch" id="uploadFeaturedToggle" onclick="this.classList.toggle('active')"><div class="toggle-slider"></div></div></div><div class="toggle-group"><span>Trending</span><div class="toggle-switch" id="uploadTrendingToggle" onclick="this.classList.toggle('active')"><div class="toggle-slider"></div></div></div><button type="submit" class="btn btn-red" style="width:100%;padding:0.8rem"><span class="material-symbols-outlined">rocket_launch</span> Upload Content</button></form></div></div></div>
         <div class="section" id="manageSection"><div class="card"><div class="card-header"><h3><span class="material-symbols-outlined">edit_note</span> All Content</h3><input type="text" id="manageSearch" placeholder="Search..." onkeyup="filterManageContent()" style="padding:0.5rem 1rem;background:var(--bg);border:1px solid var(--border);border-radius:30px;color:var(--text);width:200px"></div><div class="card-body"><div class="content-grid" id="manageGrid"></div></div></div></div>
         <div class="section" id="addpartSection"><div class="card"><div class="card-header"><h3><span class="material-symbols-outlined">add_circle</span> Add Part or Episode</h3></div><div class="card-body"><div class="form-group"><label>Select Content</label><select id="addpartSelect" onchange="loadContentForAddpart()"><option value="">-- Choose --</option></select></div><div id="addpartMovieForm" style="display:none"><h4 style="margin-bottom:1rem"><span class="material-symbols-outlined">movie</span> Add Movie Part</h4><div class="form-row"><div class="form-group"><label>Part Number</label><input type="text" id="newPartNumber" placeholder="2"></div><div class="form-group"><label>Part Title</label><input type="text" id="newPartTitle" placeholder="Part 2"></div></div><div class="form-group"><label>Video Source</label><select id="newPartSource" onchange="toggleNewPartSource()"><option value="external">External Link</option><option value="upload">Upload File</option></select></div><div id="newPartExternalDiv"><input type="text" id="newPartLink" placeholder="Pixeldrain link" style="width:100%;padding:0.6rem;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:var(--radius)"></div><div id="newPartFileDiv" style="display:none"><input type="file" id="newPartFile" accept="video/*"></div><div class="form-group"><label>Access Level</label><select id="newPartAccessLevel"><option value="free">Free</option><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option><option value="ultimate">Ultimate</option></select></div><button class="btn btn-red" onclick="addPart()" style="margin-top:0.5rem"><span class="material-symbols-outlined">add</span> Add Part</button></div><div id="addpartSeriesForm" style="display:none"><h4 style="margin-bottom:1rem"><span class="material-symbols-outlined">tv</span> Add Episode</h4><div class="form-row"><div class="form-group"><label>Season</label><input type="number" id="newSeasonNum" value="1"></div><div class="form-group"><label>Episode</label><input type="number" id="newEpisodeNum" value="1"></div><div class="form-group"><label>Title</label><input type="text" id="newEpisodeTitle" placeholder="Episode title"></div></div><div class="form-group"><label>Video Source</label><select id="newEpisodeSource" onchange="toggleNewEpisodeSource()"><option value="external">External Link</option><option value="upload">Upload File</option></select></div><div id="newEpisodeExternalDiv"><input type="text" id="newEpisodeLink" placeholder="Pixeldrain link" style="width:100%;padding:0.6rem;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:var(--radius)"></div><div id="newEpisodeFileDiv" style="display:none"><input type="file" id="newEpisodeFile" accept="video/*"></div><div class="form-group"><label>Access Level</label><select id="newEpisodeAccessLevel"><option value="free">Free</option><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option><option value="ultimate">Ultimate</option></select></div><button class="btn btn-red" onclick="addEpisode()" style="margin-top:0.5rem"><span class="material-symbols-outlined">add</span> Add Episode</button></div></div></div></div>
+        
+        <!-- UPDATED NEWS SECTION -->
         <div class="section" id="newsSection">
-    <div class="card">
-        <div class="card-header"><h3><span class="material-symbols-outlined">article</span> Create / Edit News</h3></div>
-        <div class="card-body">
-            <form id="newsForm" enctype="multipart/form-data" onsubmit="event.preventDefault(); return false;">
-                <div class="form-group"><label>Title *</label><input type="text" id="newsTitle" required></div>
-                <div class="form-group"><label>Description (can include HTML for inline images)</label>
-                    <div class="rich-toolbar">
-                        <button type="button" onclick="formatNewsText('bold')"><b>B</b></button>
-                        <button type="button" onclick="formatNewsText('italic')"><i>I</i></button>
-                        <button type="button" onclick="formatNewsText('underline')"><u>U</u></button>
-                        <button type="button" onclick="formatNewsText('h2')">H</button>
-                    </div>
-                    <textarea id="newsDescription" rows="4"></textarea>
+            <div class="card">
+                <div class="card-header"><h3><span class="material-symbols-outlined">article</span> Create / Edit News</h3></div>
+                <div class="card-body">
+                    <form id="newsForm" enctype="multipart/form-data" onsubmit="event.preventDefault(); return false;">
+                        <div class="form-group"><label>Title *</label><input type="text" id="newsTitle" required placeholder="Enter a catchy news title..."></div>
+                        
+                        <div class="form-group">
+                            <label>Description (Use the toolbar to format paragraphs, bold text, etc.)</label>
+                            <div class="rich-toolbar" style="margin-bottom: 8px;">
+                                <button type="button" onclick="formatNewsText('bold')" title="Bold"><b>B</b></button>
+                                <button type="button" onclick="formatNewsText('italic')" title="Italic"><i>I</i></button>
+                                <button type="button" onclick="formatNewsText('underline')" title="Underline"><u>U</u></button>
+                                <button type="button" onclick="formatNewsText('h2')" title="Heading">H</button>
+                                <button type="button" onclick="formatNewsText('paragraph')" title="New Paragraph">¶</button>
+                                <button type="button" onclick="formatNewsText('list')" title="Numbered List">1.</button>
+                            </div>
+                            <textarea id="newsDescription" rows="12" style="font-family: monospace; line-height: 1.6;" placeholder="Write your news here. Use the ¶ button to create new paragraphs. You can also paste clean HTML here."></textarea>
+                            <small style="color:var(--text3); display:block; margin-top:0.5rem;">💡 Tip: Use <b>&lt;p&gt;</b> for paragraphs and <b>&lt;br&gt;</b> for line breaks if writing HTML.</small>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group"><label>Country</label><input type="text" id="newsCountry" value="Rwanda"></div>
+                            <div class="form-group"><label>Category</label>
+                                <select id="newsCategory">
+                                    <option value="General">General</option>
+                                    <option>Action</option><option>Comedy</option><option>Drama</option><option>Romance</option>
+                                    <option>Thriller</option><option>Sci-Fi</option><option>Horror</option><option>Documentary</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group"><label>Main Thumbnail (optional)</label><input type="file" id="newsThumbnail" accept="image/*"></div>
+                            <div class="form-group"><label>Additional Images (max 10)</label><input type="file" id="newsImages" accept="image/*" multiple></div>
+                        </div>
+                        
+                        <input type="hidden" id="newsEditId">
+                        <button type="submit" class="btn btn-red" id="newsSubmitBtn" style="margin-top: 1rem;"><span class="material-symbols-outlined">add</span> Publish News</button>
+                        <button type="button" class="btn btn-outline" id="newsCancelBtn" style="display:none;margin-left:0.5rem; margin-top: 1rem;" onclick="cancelNewsEdit()">Cancel</button>
+                    </form>
                 </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Country</label><input type="text" id="newsCountry" value="Rwanda"></div>
-                    <div class="form-group"><label>Category</label>
-                        <select id="newsCategory">
-                            <option value="General">General</option>
-                            <option>Action</option><option>Comedy</option><option>Drama</option><option>Romance</option>
-                            <option>Thriller</option><option>Sci-Fi</option><option>Horror</option><option>Documentary</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Main Thumbnail (optional)</label><input type="file" id="newsThumbnail" accept="image/*"></div>
-                    <div class="form-group"><label>Additional Images (max 10)</label><input type="file" id="newsImages" accept="image/*" multiple></div>
-                </div>
-                <input type="hidden" id="newsEditId">
-                <button type="submit" class="btn btn-red" id="newsSubmitBtn"><span class="material-symbols-outlined">add</span> Publish News</button>
-                <button type="button" class="btn btn-outline" id="newsCancelBtn" style="display:none;margin-left:0.5rem" onclick="cancelNewsEdit()">Cancel</button>
-            </form>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3><span class="material-symbols-outlined">list</span> All News</h3></div>
+                <div class="card-body"><div class="table-responsive"><table>
+                    <thead><tr><th>Thumb</th><th>Title</th><th>Category</th><th>Country</th><th>Likes</th><th>Date</th><th>Actions</th></tr></thead>
+                    <tbody id="newsTableBody"></tbody>
+                </table></div></div>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <div class="card-header"><h3><span class="material-symbols-outlined">list</span> All News</h3></div>
-        <div class="card-body"><div class="table-responsive"><table>
-            <thead><tr><th>Thumb</th><th>Title</th><th>Category</th><th>Country</th><th>Likes</th><th>Date</th><th>Actions</th></tr></thead>
-            <tbody id="newsTableBody"></tbody>
-        </table></div></div>
-    </div>
-</div>
+
         <div class="section" id="subscriptionsSection"><div class="card"><div class="card-header"><h3><span class="material-symbols-outlined">subscriptions</span> Subscription Requests</h3><div class="tabs" id="subTabs"><div class="tab active" onclick="loadSubscriptions('pending')">Pending <span id="pendingBadge2" style="background:var(--red);color:#fff;padding:0.1rem 0.4rem;border-radius:10px;font-size:0.65rem">0</span></div><div class="tab" onclick="loadSubscriptions('approved')">Approved</div><div class="tab" onclick="loadSubscriptions('rejected')">Rejected</div><div class="tab" onclick="loadSubscriptions('archived')">Archived</div></div></div><div class="card-body"><div class="table-responsive"><table><thead><tr><th>Date</th><th>User</th><th>Plan</th><th>Duration</th><th>Amount</th><th>Phone</th><th>Proof</th><th>Status</th><th>Actions</th></tr></thead><tbody id="subscriptionsBody"></tbody></table></div></div></div></div>
         <div class="section" id="usersSection"><div class="card"><div class="card-header"><h3><span class="material-symbols-outlined">group</span> Manage Users</h3></div><div class="card-body"><div class="table-responsive"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Plan</th><th>Status</th><th>Devices</th><th>Flagged</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div></div></div>
         <div class="section" id="flaggedSection"><div class="card"><div class="card-header"><h3><span class="material-symbols-outlined">flag</span> Flagged Users</h3></div><div class="card-body"><div class="table-responsive"><table><thead><tr><th>User</th><th>Email</th><th>Plan</th><th>Devices</th><th>Reason</th><th>Actions</th></tr></thead><tbody id="flaggedBody"></tbody></table></div></div></div>
@@ -169,36 +180,29 @@ function showMsg(msg,isErr){var el=document.getElementById(isErr?'errorMsg':'suc
 async function fetchAuth(url,options){options=options||{};if(token)options.headers=Object.assign({},options.headers,{'Authorization':'Bearer '+token});var r=await fetch(API+url,options);var d=await r.json();if(!r.ok&&d.error&&(d.error.indexOf('token')!==-1||d.error.indexOf('login')!==-1)){logout()}return d}
 async function checkAuth(){if(!token){window.location.href='/';return false}var r=await fetchAuth('/admin/me');if(r.error||(r.role!=='admin'&&r.role!=='content_creator')){window.location.href='/';return false}currentAdmin=r;currentAdminEmail=r.email||'';if(r.email==='agasobanuyenews@gmail.com'){isHeadAdmin=true;currentAdminLevel='head'}else if(r.email==='vugatime@gmail.com'){isHeadAdmin=false;currentAdminLevel='sub'}else if(r.email==='niromusicvibes@gmail.com'){isHeadAdmin=false;currentAdminLevel='content'}else{if(r.adminLevel==='head'){isHeadAdmin=true;currentAdminLevel='head'}else if(r.adminLevel==='sub'){isHeadAdmin=false;currentAdminLevel='sub'}else if(r.adminLevel==='content'){isHeadAdmin=false;currentAdminLevel='content'}else{isHeadAdmin=false;currentAdminLevel='content'}}document.getElementById('adminName').textContent=r.fullName||r.email;document.getElementById('adminAvatar').textContent=(r.fullName||'A').charAt(0).toUpperCase();if(isHeadAdmin){document.getElementById('headBadge').style.display='inline-block';document.getElementById('adminRoleLabel').textContent='Head Admin'}else if(currentAdminLevel==='sub'){document.getElementById('adminRoleLabel').textContent='Sub Admin'}else{document.getElementById('adminRoleLabel').textContent='Content Creator'}applyRestrictions();return true}
 function applyRestrictions(){
-    // Content creator: only upload + add part
     if(currentAdminLevel==='content'){
         hideEl('menuAnn'); hideEl('menuSubs'); hideEl('menuUsers'); hideEl('menuPayments'); hideEl('menuWithdrawals');
         hideEl('menuManage'); hideEl('menuFlagged'); hideEl('menuComments'); hideEl('menuAds');
     }
-    // Sub admin (vugatime): can do subscriptions, payments, withdrawals, but cannot manage users, announcements, flagged
     if(currentAdminLevel==='sub'){
         hideEl('menuAnn'); hideEl('menuUsers'); hideEl('menuFlagged');
-        // Subscriptions, payments, withdrawals are now visible for sub admin
         showEl('menuSubs'); showEl('menuPayments'); showEl('menuWithdrawals');
     }
-    // Head admin: everything visible (default)
 }
 function hideEl(id){var el=document.getElementById(id);if(el)el.style.display='none'}
 function showEl(id){var el=document.getElementById(id);if(el)el.style.display=''}
 function showSection(name){
-    // Sub admin access control
     if(currentAdminLevel==='sub'){
         if(name==='announcements'||name==='users'||name==='flagged'){
             showMsg('Access Denied: Your role cannot access this',true);return;
         }
     }
-    // Content creator access control
     if(currentAdminLevel==='content'){
         if(name==='manage'||name==='ads'||name==='comments'||name==='flagged'||name==='announcements'||
            name==='subscriptions'||name==='users'||name==='payments'||name==='withdrawals'){
             showMsg('Access Denied: Your role cannot access this',true);return;
         }
     }
-    // Head admin: all access
     document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
     var sec=document.getElementById(name+'Section');if(sec)sec.classList.add('active');
     var titles={dashboard:'Dashboard',upload:'Upload Content',manage:'Manage Content',addpart:'Add Part/Episode',
@@ -228,7 +232,6 @@ async function loadManageContent(){var r=await fetchAuth('/contents');allContent
 function canEditContent(c){
     if(isHeadAdmin)return true;
     if(currentAdminLevel==='sub'){
-        // Allow if uploaded by this admin (match by email or uploader field)
         if(c.uploadedByEmail===currentAdminEmail)return true;
         if(c.uploadedBy&&c.uploadedBy===currentAdminEmail)return true;
         return false;
@@ -277,9 +280,31 @@ function toggleNewPartSource(){var s=document.getElementById('newPartSource').va
 function toggleNewEpisodeSource(){var s=document.getElementById('newEpisodeSource').value;document.getElementById('newEpisodeExternalDiv').style.display=s==='external'?'block':'none';document.getElementById('newEpisodeFileDiv').style.display=s==='upload'?'block':'none'}
 function toggleAdType(){var t=document.getElementById('adType').value;document.getElementById('adMediaDiv').style.display=t!=='text'?'block':'none';document.getElementById('adTextDiv').style.display=t==='text'?'block':'none'}
 function formatText(cmd){var ta=document.getElementById('uploadDescription');var s=ta.selectionStart,e=ta.selectionEnd,v=ta.value,r='';switch(cmd){case'bold':r='<b>'+v.substring(s,e)+'</b>';break;case'italic':r='<i>'+v.substring(s,e)+'</i>';break;case'underline':r='<u>'+v.substring(s,e)+'</u>';break;case'h2':r='<h2>'+v.substring(s,e)+'</h2>';break;case'center':r='<center>'+v.substring(s,e)+'</center>';break}ta.value=v.substring(0,s)+r+v.substring(e);ta.focus()}
+
+// ===== PROFESSIONAL NEWS FORMATTING =====
+function formatNewsText(cmd) {
+    var ta = document.getElementById('newsDescription');
+    var s = ta.selectionStart;
+    var e = ta.selectionEnd;
+    var v = ta.value;
+    var r = '';
+    
+    switch(cmd) {
+        case 'bold': r = '<b>' + v.substring(s,e) + '</b>'; break;
+        case 'italic': r = '<i>' + v.substring(s,e) + '</i>'; break;
+        case 'underline': r = '<u>' + v.substring(s,e) + '</u>'; break;
+        case 'h2': r = '<h2>' + v.substring(s,e) + '</h2>'; break;
+        case 'paragraph': r = '<p>' + v.substring(s,e) + '</p>\n'; break;
+        case 'list': r = '<ol>\n  <li>' + v.substring(s,e) + '</li>\n</ol>'; break;
+    }
+    
+    ta.value = v.substring(0, s) + r + v.substring(e);
+    ta.focus();
+}
+// =======================================
+
 document.getElementById('uploadForm').addEventListener('submit',async function(e){e.preventDefault();var fd=new FormData();var type=document.getElementById('contentType').value;fd.append('type',type);fd.append('title',document.getElementById('uploadTitle').value.trim());fd.append('description',document.getElementById('uploadDescription').value.trim());fd.append('category',document.getElementById('uploadCategory').value);fd.append('year',document.getElementById('uploadYear').value.trim()||'2026');fd.append('director',document.getElementById('uploadDirector').value.trim());fd.append('cast',document.getElementById('uploadCast').value.trim());fd.append('translator',document.getElementById('uploadTranslator').value.trim());fd.append('language',document.getElementById('uploadLanguage').value.trim()||'English');fd.append('country',document.getElementById('uploadCountry').value.trim()||'Rwanda');fd.append('ageRating',document.getElementById('uploadAgeRating').value);fd.append('accessLevel',document.getElementById('uploadAccessLevel').value);fd.append('quality',document.getElementById('uploadQuality').value);fd.append('tags',document.getElementById('uploadTags').value.trim());fd.append('isFeatured',document.getElementById('uploadFeaturedToggle').classList.contains('active')?'true':'false');fd.append('isTrending',document.getElementById('uploadTrendingToggle').classList.contains('active')?'true':'false');var thumbFile=document.getElementById('uploadThumbnail').files[0];if(!thumbFile){showMsg('Thumbnail required!',true);return}fd.append('thumbnail',thumbFile);var trailerFile=document.getElementById('uploadTrailer').files[0];if(trailerFile)fd.append('trailer',trailerFile);if(type==='movie'){var vs=document.getElementById('uploadVideoSource').value;fd.append('videoSource',vs);if(vs==='external'){var el=document.getElementById('uploadExternalLink').value.trim();if(!el){showMsg('Video link required!',true);return}fd.append('externalLink',el)}else{var vf=document.getElementById('uploadVideoFile').files[0];if(!vf){showMsg('Video file required!',true);return}fd.append('video',vf)}fd.append('partAccessLevel',document.getElementById('uploadPartAccessLevel').value)}else{var svs=document.getElementById('uploadSeriesVideoSource').value;fd.append('videoSource',svs);if(svs==='external'){var sel=document.getElementById('uploadSeriesExternalLink').value.trim();if(!sel){showMsg('Video link required!',true);return}fd.append('externalLink',sel)}else{var svf=document.getElementById('uploadSeriesVideoFile').files[0];if(!svf){showMsg('Video file required!',true);return}fd.append('video',svf)}fd.append('seasonNumber',document.getElementById('uploadSeasonNumber').value||'1');fd.append('episodeNumber',document.getElementById('uploadEpisodeNumber').value||'1');fd.append('episodeTitle',document.getElementById('uploadEpisodeTitle').value||'Episode 1');fd.append('partAccessLevel',document.getElementById('uploadEpisodeAccessLevel').value)}var btn=document.querySelector('#uploadForm button[type="submit"]');btn.textContent='Uploading...';btn.disabled=true;try{var res=await fetch(API+'/admin/upload',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});var d=await res.json();if(d.success){showMsg('Uploaded!');document.getElementById('uploadForm').reset();document.getElementById('uploadFeaturedToggle').classList.remove('active');document.getElementById('uploadTrendingToggle').classList.remove('active');loadDashboard();loadManageContent()}else{showMsg(d.error||'Failed',true)}}catch(err){showMsg('Error: '+err.message,true)}btn.textContent='Upload Content';btn.disabled=false});
 async function loadAddpartSelect(){var r=await fetchAuth('/contents');allContents=Array.isArray(r)?r:[];
-    // Filter: sub admin sees only own content, head admin and content creator see all
     var items=allContents;
     if(currentAdminLevel==='sub'){
         items=allContents.filter(function(c){return c.uploadedByEmail===currentAdminEmail||c.uploadedBy===currentAdminEmail});
@@ -292,155 +317,64 @@ async function addEpisode(){var id=document.getElementById('addpartSelect').valu
 async function loadUsers(){var r=await fetchAuth('/admin/users');var users=Array.isArray(r)?r:[];document.getElementById('usersBody').innerHTML=users.map(function(u){return'<tr><td>'+escH(u.fullName||'N/A')+'</td><td>'+u.email+'</td><td>'+(u.phone||'-')+'</td><td><span class="badge badge-'+(u.subscription?u.subscription.plan:'free')+'">'+((u.subscription?u.subscription.plan:'free')).toUpperCase()+'</span></td><td><span class="badge badge-'+(u.subscription&&u.subscription.status==='active'?'active':'expired')+'">'+(u.subscription?u.subscription.status:'none')+'</span></td><td>'+(u.deviceCount||0)+'/'+(u.subscription?u.subscription.maxDevices:6)+'</td><td>'+(u.isFlagged?'<span class="badge badge-flagged">YES</span>':'<span class="badge badge-active">No</span>')+'</td><td><button class="btn btn-outline btn-xs" onclick="editUser(\''+u._id+'\')">Edit</button><button class="btn btn-danger btn-xs" onclick="deleteUser(\''+u._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">delete</span></button></td></tr>'}).join('')||'<tr><td colspan="8">No users</td></tr>'}
 async function editUser(id){var name=prompt('New name:');if(!name)return;var phone=prompt('New phone:');await fetchAuth('/admin/users/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName:name,phone:phone||''})});showMsg('Updated');loadUsers()}
 async function deleteUser(id){if(!confirm('Delete?'))return;await fetchAuth('/admin/users/'+id,{method:'DELETE'});showMsg('Deleted');loadUsers();loadDashboard()}
-async function loadSubscriptions(filter){currentSubFilter=filter||'pending';document.querySelectorAll('#subTabs .tab').forEach(function(t){t.classList.remove('active')});var tabIndex={pending:0,approved:1,rejected:2,archived:3};var activeTab=document.querySelectorAll('#subTabs .tab')[tabIndex[filter]||0];if(activeTab)activeTab.classList.add('active');var url='/admin/subscriptions';if(filter!=='pending')url+='?status='+filter;var r=await fetchAuth(url);var txns=r.transactions||[];document.getElementById('pendingBadge').textContent=r.pendingCount||0;var pb2=document.getElementById('pendingBadge2');if(pb2)pb2.textContent=r.pendingCount||0;document.getElementById('subscriptionsBody').innerHTML=txns.length?txns.map(function(t){return'<tr><td>'+new Date(t.createdAt).toLocaleDateString()+'</td><td>'+escH(t.userFullName||t.userEmail)+'</td><td><span class="badge badge-'+t.plan+'">'+(t.plan||'').toUpperCase()+'</span></td><td>'+t.duration+'</td><td>'+(t.amount||0).toLocaleString()+' RWF</td><td>'+(t.phone||'-')+'</td><td>'+(t.screenshotUrl?'<img src="'+t.screenshotUrl+'" class="screenshot-preview" onclick="viewScreenshot(\''+t.screenshotUrl+'\')">':'No proof')+'</td><td><span class="badge badge-'+t.status+'">'+t.status.toUpperCase()+'</span></td><td>'+(t.status==='pending'?'<button class="btn btn-green btn-xs" onclick="approveSub(\''+t._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">check</span></button><button class="btn btn-danger btn-xs" onclick="rejectSub(\''+t._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">close</span></button>':t.status==='rejected'?'<button class="btn btn-outline btn-xs" onclick="archiveSub(\''+t._id+'\')">Archive</button>':t.status==='archived'?'<button class="btn btn-yellow btn-xs" onclick="unarchiveSub(\''+t._id+'\')">Unarchive</button><button class="btn btn-green btn-xs" onclick="approveSub(\''+t._id+'\')">Approve</button>':(t.adminNote||'-'))+'</td></tr>'}).join(''):'<tr><td colspan="9">No subscriptions</td></tr>'}
-async function approveSub(id){var note=prompt('Note:');await fetchAuth('/admin/subscriptions/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'approved',adminNote:note||''})});showMsg('Approved!');loadSubscriptions(currentSubFilter);loadDashboard()}
-async function rejectSub(id){var note=prompt('Reason:');if(!note)return;await fetchAuth('/admin/subscriptions/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'rejected',adminNote:note})});showMsg('Rejected');loadSubscriptions(currentSubFilter);loadDashboard()}
-async function archiveSub(id){await fetchAuth('/admin/subscriptions/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'archived'})});showMsg('Archived');loadSubscriptions(currentSubFilter);loadDashboard()}
-async function unarchiveSub(id){await fetchAuth('/admin/subscriptions/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'pending'})});showMsg('Unarchived');loadSubscriptions(currentSubFilter);loadDashboard()}
-function viewScreenshot(url){
-    var modal = document.getElementById('screenshotModal');
-    document.getElementById('screenshotFull').src = url;
-    modal.style.display = 'flex';
-    modal.classList.add('active');
-}
-async function loadFlagged(){var r=await fetchAuth('/admin/flagged-users');var users=Array.isArray(r)?r:[];document.getElementById('flaggedBody').innerHTML=users.map(function(u){return'<tr><td>'+escH(u.fullName||'N/A')+'</td><td>'+u.email+'</td><td><span class="badge badge-'+(u.subscription?u.subscription.plan:'free')+'">'+((u.subscription?u.subscription.plan:'free')).toUpperCase()+'</span></td><td>'+(u.deviceCount||0)+'/'+(u.subscription?u.subscription.maxDevices:6)+'</td><td>'+(u.flagReason||'Unknown')+'</td><td><button class="btn btn-green btn-xs" onclick="clearFlag(\''+u._id+'\')">Clear</button><button class="btn btn-danger btn-xs" onclick="terminateFlag(\''+u._id+'\')">Terminate</button></td></tr>'}).join('')||'<tr><td colspan="6">No flagged users</td></tr>'}
-async function clearFlag(id){await fetchAuth('/admin/flagged-users/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'clear'})});showMsg('Cleared');loadFlagged();loadDashboard()}
-async function terminateFlag(id){var note=prompt('Reason:');await fetchAuth('/admin/flagged-users/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'terminate',adminNote:note})});showMsg('Terminated');loadFlagged();loadDashboard()}
-async function loadComments(){var r=await fetchAuth('/admin/comments');var comments=Array.isArray(r)?r:[];document.getElementById('commentsBody').innerHTML=comments.map(function(c){return'<tr><td>'+escH(c.contentTitle||'N/A')+'</td><td>'+escH(c.userName||'Anon')+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis">'+escH(c.text)+'</td><td>'+new Date(c.createdAt).toLocaleDateString()+'</td><td>'+(c.likes||0)+'</td><td><button class="btn btn-danger btn-xs" onclick="deleteComment(\''+c.contentId+'\',\''+c._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">delete</span></button></td></tr>'}).join('')||'<tr><td colspan="6">No comments</td></tr>'}
-async function deleteComment(cid,cmid){await fetchAuth('/admin/comments/'+cid+'/'+cmid,{method:'DELETE'});showMsg('Deleted');loadComments();loadDashboard()}
-async function loadAds(){var r=await fetchAuth('/admin/ads');var ads=Array.isArray(r)?r:[];document.getElementById('adsList').innerHTML=ads.length?ads.map(function(a){var canManage=isHeadAdmin||currentAdminLevel==='sub';return'<div class="ad-card"><div style="display:flex;align-items:center;gap:1rem"><strong>'+escH(a.title)+'</strong><span class="badge badge-'+(a.isActive?'active':'expired')+'">'+(a.isActive?'Active':'Inactive')+'</span><span>'+a.type+' | '+a.position+' | Plans: '+(a.targetPlans||'all')+'</span></div><div>'+(canManage?'<button class="btn btn-outline btn-xs" onclick="toggleAd(\''+a._id+'\','+!a.isActive+')">'+(a.isActive?'Pause':'Activate')+'</button><button class="btn btn-danger btn-xs" onclick="deleteAd(\''+a._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">delete</span></button>':'')+'</div></div>'}).join(''):'<div class="empty-state"><p>No ads</p></div>'}
-async function toggleAd(id,status){await fetchAuth('/admin/ads/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({isActive:status})});showMsg('Updated');loadAds()}
-async function deleteAd(id){if(!confirm('Delete?'))return;await fetchAuth('/admin/ads/'+id,{method:'DELETE'});showMsg('Deleted');loadAds();loadDashboard()}
-document.getElementById('adForm').addEventListener('submit',async function(e){e.preventDefault();var fd=new FormData();fd.append('type',document.getElementById('adType').value);fd.append('title',document.getElementById('adTitle').value);fd.append('description',document.getElementById('adDesc').value);fd.append('position',document.getElementById('adPosition').value);fd.append('link',document.getElementById('adLink').value);fd.append('contactPhone',document.getElementById('adPhone').value);fd.append('businessName',document.getElementById('adBusiness').value);var targets=document.getElementById('adTargetPlans').selectedOptions;var tArr=[];for(var i=0;i<targets.length;i++)tArr.push(targets[i].value);fd.append('targetPlans',tArr.join(','));var type=document.getElementById('adType').value;if(type==='text')fd.append('mediaUrl',document.getElementById('adTextInput').value);else{var f=document.getElementById('adMediaFile').files[0];if(f)fd.append('adMedia',f)}var r=await fetch(API+'/admin/ads',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});var d=await r.json();if(d.success){showMsg('Ad created!');document.getElementById('adForm').reset();loadAds()}else{showMsg(d.error||'Failed',true)}});
-async function loadPayments(){var r=await fetchAuth('/admin/payments');document.getElementById('fundsStats').innerHTML='<div class="stat-card"><div class="stat-value">'+(r.totalRevenue||0).toLocaleString()+' RWF</div><div class="stat-label">Revenue</div></div><div class="stat-card"><div class="stat-value">'+(r.totalWithdrawn||0).toLocaleString()+' RWF</div><div class="stat-label">Withdrawn</div></div><div class="stat-card"><div class="stat-value">'+(r.availableBalance||0).toLocaleString()+' RWF</div><div class="stat-label">Balance</div></div><div class="stat-card"><div class="stat-value">'+(r.activeSubscribers||0)+'</div><div class="stat-label">Active Subs</div></div>';document.getElementById('paymentsBody').innerHTML=(r.transactions||[]).map(function(t){return'<tr><td>'+new Date(t.createdAt).toLocaleDateString()+'</td><td>'+escH(t.userFullName||t.userEmail)+'</td><td><span class="badge badge-'+t.plan+'">'+(t.plan||'').toUpperCase()+'</span></td><td>'+(t.amount||0).toLocaleString()+' RWF</td><td>'+(t.phone||'-')+'</td></tr>'}).join('')||'<tr><td colspan="5">No transactions</td></tr>';document.getElementById('subscribersBody').innerHTML=(r.subscribers||[]).map(function(s){return'<tr><td>'+escH(s.fullName||'N/A')+'</td><td>'+s.email+'</td><td><span class="badge badge-'+(s.subscription?s.subscription.plan:'free')+'">'+((s.subscription?s.subscription.plan:'free')).toUpperCase()+'</span></td><td>'+(s.subscription?s.subscription.duration:'N/A')+'</td><td>'+(s.subscription&&s.subscription.expiresAt?new Date(s.subscription.expiresAt).toLocaleDateString():'N/A')+'</td><td>'+(s.deviceCount||0)+'/'+(s.subscription?s.subscription.maxDevices:6)+'</td></tr>'}).join('')||'<tr><td colspan="6">No subscribers</td></tr>'}
-async function loadWithdrawals(){var r=await fetchAuth('/admin/withdrawals');var w=Array.isArray(r)?r:[];document.getElementById('withdrawalActionsHead').style.display=isHeadAdmin?'table-cell':'none';document.getElementById('withdrawalsBody').innerHTML=w.map(function(w){return'<tr><td>'+new Date(w.createdAt).toLocaleDateString()+'</td><td>'+(w.amount||0).toLocaleString()+' RWF</td><td>'+(w.bankDetails?w.bankDetails.bankName:'-')+'</td><td>'+(w.requestedByEmail||'-')+'</td><td><span class="badge badge-'+w.status+'">'+w.status.toUpperCase()+'</span>'+(isHeadAdmin?'<td>'+(w.status==='pending'?'<button class="btn btn-green btn-xs" onclick="processWithdrawal(\''+w._id+'\',\'completed\')">Approve</button><button class="btn btn-danger btn-xs" onclick="processWithdrawal(\''+w._id+'\',\'rejected\')">Reject</button>':(w.processedBy||'-'))+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="6">No withdrawals</td></tr>'}
-async function processWithdrawal(id,status){await fetchAuth('/admin/withdrawals/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:status})});showMsg('Updated');loadWithdrawals();loadPayments()}
-document.getElementById('withdrawForm').addEventListener('submit',async function(e){e.preventDefault();var data={amount:document.getElementById('withdrawAmount').value,bankName:document.getElementById('withdrawBank').value,accountNumber:document.getElementById('withdrawAccount').value,accountName:document.getElementById('withdrawName').value};var r=await fetchAuth('/admin/withdraw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(r.success){showMsg('Requested!');document.getElementById('withdrawForm').reset();loadWithdrawals()}else{showMsg(r.error||'Failed',true)}});
-function logout(){localStorage.removeItem('token');window.location.href='/'}
-window.addEventListener('DOMContentLoaded',async function(){if(await checkAuth()){loadDashboard();loadSubscriptions('pending').then(function(){loadDashboard()})}});
-window.showSection=showSection;window.editContent=editContent;window.deleteContent=deleteContent;window.closeEditModal=closeEditModal;window.saveEdit=saveEdit;
-window.toggleUploadType=toggleUploadType;window.toggleUploadVideoSource=toggleUploadVideoSource;window.toggleUploadSeriesVideoSource=toggleUploadSeriesVideoSource;
-window.toggleNewPartSource=toggleNewPartSource;window.toggleNewEpisodeSource=toggleNewEpisodeSource;window.toggleAdType=toggleAdType;window.formatText=formatText;
-window.loadContentForAddpart=loadContentForAddpart;window.addPart=addPart;window.addEpisode=addEpisode;
-window.loadUsers=loadUsers;window.editUser=editUser;window.deleteUser=deleteUser;
-window.approveSub=approveSub;window.rejectSub=rejectSub;window.archiveSub=archiveSub;window.unarchiveSub=unarchiveSub;window.viewScreenshot=viewScreenshot;window.loadSubscriptions=loadSubscriptions;
-window.clearFlag=clearFlag;window.terminateFlag=terminateFlag;window.deleteComment=deleteComment;
-window.toggleAd=toggleAd;window.deleteAd=deleteAd;window.processWithdrawal=processWithdrawal;
-window.filterManageContent=filterManageContent;window.logout=logout;
-setTimeout(function(){var em=document.getElementById('editModal');var sm=document.getElementById('screenshotModal');if(em&&em.parentElement)document.body.appendChild(em);if(sm&&sm.parentElement)document.body.appendChild(sm)},0);
-setTimeout(function(){var sections=['dashboardSection','uploadSection','manageSection','addpartSection','announcementsSection','subscriptionsSection','usersSection','flaggedSection','commentsSection','adsSection','paymentsSection','withdrawalsSection'];sections.forEach(function(id){var el=document.getElementById(id);if(el&&el.parentElement&&el.parentElement.id!=='mainContent'){document.getElementById('mainContent').appendChild(el)}})},600);
-// ===== NEWS ADMIN =====
-let allNews = [];
-let newsEditMode = false;
+async function loadSubscriptions(filter){currentSubFilter=filter||'pending';document.querySelectorAll('#subTabs .tab').forEach(function(t){t.classList.remove('active')});var tabIndex={pending:0,approved:1,rejected:2,archived:3};var activeTab=document.querySelectorAll('#subTabs .tab')[tabIndex[filter]||0];if(activeTab)activeTab.classList.add('active');var url='/admin/subscriptions';if(filter!=='pending')url+='?status='+filter;var r=await fetchAuth(url);var txns=r.transactions||[];document.getElementById('pendingBadge').textContent=r.pendingCount||0;var pb2=document.getElementById('pendingBadge2');if(pb2)pb2.textContent=r.pendingCount||0;document.getElementById('subscriptionsBody').innerHTML=txns.length?txns.map(function(t){return'<tr><td>'+new Date(t.createdAt).toLocaleDateString()+'</td><td>'+escH(t.userFullName||t.userEmail)+'</td><td><span class="badge badge-'+t.plan+'">'+(t.plan||'').toUpperCase()+'</span></td><td>'+t.duration+'</td><td>'+(t.amount||0).toLocaleString()+' RWF</td><td>'+(t.phone||'-')+'</td><td>'+(t.screenshotUrl?'<img src="'+t.screenshotUrl+'" class="screenshot-preview" onclick="viewScreenshot(\''+t.screenshotUrl+'\')">':'No proof')+'</td><td><span class="badge badge-'+t.status+'">'+t.status.toUpperCase()+'</span></td><td>'+(t.status==='pending'?'<button class="btn btn-green btn-xs" onclick="approveSub(\''+t._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">check</span></button><button class="btn btn-danger btn-xs" onclick="rejectSub(\''+t._id+'\')"><span class="material-symbols-outlined" style="font-size:0.6rem">close</span></button>':'<span style="color:var(--text3);font-size:0.7rem">Processed</span>')+'</td></tr>'}).join(''):'<tr><td colspan="9">No transactions found</td></tr>'}
+async function approveSub(id){if(!confirm('Approve?'))return;await fetchAuth('/admin/subscriptions/'+id+'/approve',{method:'POST'});showMsg('Approved');loadSubscriptions(currentSubFilter)}
+async function rejectSub(id){if(!confirm('Reject?'))return;await fetchAuth('/admin/subscriptions/'+id+'/reject',{method:'POST'});showMsg('Rejected');loadSubscriptions(currentSubFilter)}
+async function archiveSub(id){if(!confirm('Archive?'))return;await fetchAuth('/admin/subscriptions/'+id+'/archive',{method:'POST'});showMsg('Archived');loadSubscriptions(currentSubFilter)}
+function viewScreenshot(url){var m=document.getElementById('screenshotModal');document.getElementById('screenshotFull').src=url;m.style.display='flex';m.classList.add('active')}
+async function loadFlagged(){var r=await fetchAuth('/admin/users');var users=Array.isArray(r)?r:[];var flagged=users.filter(function(u){return u.isFlagged});document.getElementById('flaggedBody').innerHTML=flagged.length?flagged.map(function(u){return'<tr><td>'+escH(u.fullName||'N/A')+'</td><td>'+u.email+'</td><td>'+((u.subscription?u.subscription.plan:'free')).toUpperCase()+'</td><td>'+(u.deviceCount||0)+'/'+(u.subscription?u.subscription.maxDevices:6)+'</td><td>'+(u.flagReason||'Multiple devices')+'</td><td><button class="btn btn-green btn-xs" onclick="unflagUser(\''+u._id+'\')">Unflag</button></td></tr>'}).join(''):'<tr><td colspan="6">No flagged users</td></tr>'}
+async function unflagUser(id){await fetchAuth('/admin/users/'+id+'/unflag',{method:'POST'});showMsg('Unflagged');loadFlagged()}
+async function loadComments(){var r=await fetchAuth('/admin/comments');var comments=Array.isArray(r)?r:[];document.getElementById('commentsBody').innerHTML=comments.length?comments.map(function(c){return'<tr><td>'+escH(c.contentTitle||'Deleted')+'</td><td>'+escH(c.userName||'Anon')+'</td><td>'+escH(c.text||'').substring(0,40)+'...</td><td>'+new Date(c.createdAt).toLocaleDateString()+'</td><td>'+(c.likes||0)+'</td><td><button class="btn btn-danger btn-xs" onclick="deleteComment(\''+c._id+'\')">Delete</button></td></tr>'}).join(''):'<tr><td colspan="6">No comments</td></tr>'}
+async function deleteComment(id){if(!confirm('Delete comment?'))return;await fetchAuth('/admin/comments/'+id,{method:'DELETE'});showMsg('Deleted');loadComments()}
+async function loadAds(){var r=await fetchAuth('/admin/ads');var ads=Array.isArray(r)?r:[];document.getElementById('adsList').innerHTML=ads.length?ads.map(function(a){return'<div class="ad-card"><div style="display:flex;align-items:center;gap:1rem"><div style="font-size:1.5rem">'+(a.type==='image'?'🖼️':(a.type==='video'?'🎥':'📝'))+'</div><div><h4 style="font-size:0.9rem">'+escH(a.title)+'</h4><p style="font-size:0.75rem;color:var(--text2)">Position: '+a.position+' | Plans: '+(a.targetPlans||[]).join(', ')+'</p></div></div><div><button class="btn btn-danger btn-xs" onclick="deleteAd(\''+a._id+'\')">Delete</button></div></div>'}).join(''):'<p class="empty-state">No ads</p>'}
+async function deleteAd(id){if(!confirm('Delete ad?'))return;await fetchAuth('/admin/ads/'+id,{method:'DELETE'});showMsg('Deleted');loadAds()}
+async function loadPayments(){var r=await fetchAuth('/admin/stats');document.getElementById('fundsStats').innerHTML='<div class="stat-card"><div class="stat-value">'+(r.totalRevenue||0).toLocaleString()+' RWF</div><div class="stat-label">Total Revenue</div></div><div class="stat-card"><div class="stat-value">'+(r.pendingPayments||0)+'</div><div class="stat-label">Pending Payments</div></div><div class="stat-card"><div class="stat-value">'+(r.activeSubscribers||0)+'</div><div class="stat-label">Active Subscribers</div></div>';var t=await fetchAuth('/admin/subscriptions?status=approved');var txns=t.transactions||[];document.getElementById('paymentsBody').innerHTML=txns.length?txns.map(function(t){return'<tr><td>'+new Date(t.createdAt).toLocaleDateString()+'</td><td>'+escH(t.userFullName||t.userEmail)+'</td><td>'+t.plan.toUpperCase()+'</td><td>'+(t.amount||0).toLocaleString()+' RWF</td><td>'+(t.phone||'-')+'</td></tr>'}).join(''):'<tr><td colspan="5">No transactions</td></tr>';var u=await fetchAuth('/admin/users');var active=Array.isArray(u)?u.filter(function(x){return x.subscription&&x.subscription.status==='active'}):[];document.getElementById('subscribersBody').innerHTML=active.length?active.map(function(u){return'<tr><td>'+escH(u.fullName||'N/A')+'</td><td>'+u.email+'</td><td>'+u.subscription.plan.toUpperCase()+'</td><td>'+u.subscription.duration+'</td><td>'+new Date(u.subscription.expiryDate).toLocaleDateString()+'</td><td>'+(u.deviceCount||0)+'/'+u.subscription.maxDevices+'</td></tr>'}).join(''):'<tr><td colspan="6">No active subscribers</td></tr>'}
+async function loadWithdrawals(){var r=await fetchAuth('/admin/withdrawals');var w=Array.isArray(r)?r:[];document.getElementById('withdrawalsBody').innerHTML=w.length?w.map(function(w){return'<tr><td>'+new Date(w.createdAt).toLocaleDateString()+'</td><td>'+(w.amount||0).toLocaleString()+' RWF</td><td>'+escH(w.bankName||'')+'</td><td>'+escH(w.accountName||'')+'</td><td><span class="badge badge-'+(w.status==='pending'?'pending':(w.status==='approved'?'approved':'rejected'))+'">'+w.status.toUpperCase()+'</span></td><td>'+(w.status==='pending'?'<button class="btn btn-green btn-xs" onclick="approveWithdrawal(\''+w._id+'\')">Approve</button>':'Processed')+'</td></tr>'}).join(''):'<tr><td colspan="6">No withdrawals</td></tr>'}
+async function approveWithdrawal(id){if(!confirm('Approve?'))return;await fetchAuth('/admin/withdrawals/'+id+'/approve',{method:'POST'});showMsg('Approved');loadWithdrawals()}
+document.getElementById('withdrawForm').addEventListener('submit',async function(e){e.preventDefault();var data={amount:document.getElementById('withdrawAmount').value,bankName:document.getElementById('withdrawBank').value,accountNumber:document.getElementById('withdrawAccount').value,accountName:document.getElementById('withdrawName').value};var r=await fetchAuth('/admin/withdrawals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(r.success){showMsg('Requested!');document.getElementById('withdrawForm').reset();loadWithdrawals()}else showMsg(r.error||'Failed',true)})
+document.getElementById('adForm').addEventListener('submit',async function(e){e.preventDefault();var fd=new FormData();var type=document.getElementById('adType').value;fd.append('type',type);fd.append('title',document.getElementById('adTitle').value);fd.append('description',document.getElementById('adDesc').value);fd.append('position',document.getElementById('adPosition').value);if(document.getElementById('adLink').value)fd.append('link',document.getElementById('adLink').value);if(document.getElementById('adPhone').value)fd.append('phone',document.getElementById('adPhone').value);if(document.getElementById('adBusiness').value)fd.append('businessName',document.getElementById('adBusiness').value);var targetPlans=Array.from(document.getElementById('adTargetPlans').selectedOptions).map(function(o){return o.value});fd.append('targetPlans',targetPlans.join(','));if(type==='text'){fd.append('adText',document.getElementById('adTextInput').value)}else{var file=document.getElementById('adMediaFile').files[0];if(file)fd.append('media',file)}var r=await fetch(API+'/admin/ads',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd}).then(function(r){return r.json()});if(r.success){showMsg('Created!');document.getElementById('adForm').reset();loadAds()}else showMsg(r.error||'Failed',true)})
 
-async function loadNewsAdmin() {
+// NEWS LOADER
+async function loadNewsAdmin(){var r=await fetchAuth('/admin/news');var news=Array.isArray(r)?r:[];document.getElementById('newsTableBody').innerHTML=news.length?news.map(function(n){return'<tr><td>'+(n.thumbnailUrl?'<img src="'+n.thumbnailUrl+'" style="width:40px;height:40px;object-fit:cover;border-radius:5px">':'-')+'</td><td>'+escH(n.title)+'</td><td>'+escH(n.category||'General')+'</td><td>'+escH(n.country||'Rwanda')+'</td><td>'+(n.likes||0)+'</td><td>'+new Date(n.createdAt).toLocaleDateString()+'</td><td><button class="btn btn-outline btn-xs" onclick="editNews(\''+n._id+'\')">Edit</button><button class="btn btn-danger btn-xs" onclick="deleteNews(\''+n._id+'\')">Delete</button></td></tr>'}).join(''):'<tr><td colspan="7">No news</td></tr>'}
+
+async function editNews(id){var r=await fetchAuth('/admin/news/'+id);if(r.error){showMsg('Error loading news',true);return}document.getElementById('newsTitle').value=r.title;document.getElementById('newsDescription').value=r.description||'';document.getElementById('newsCountry').value=r.country||'Rwanda';document.getElementById('newsCategory').value=r.category||'General';document.getElementById('newsEditId').value=r._id;document.getElementById('newsSubmitBtn').innerHTML='<span class="material-symbols-outlined">save</span> Update News';document.getElementById('newsCancelBtn').style.display='inline-block';window.scrollTo(0,0)}
+
+function cancelNewsEdit(){document.getElementById('newsForm').reset();document.getElementById('newsEditId').value='';document.getElementById('newsSubmitBtn').innerHTML='<span class="material-symbols-outlined">add</span> Publish News';document.getElementById('newsCancelBtn').style.display='none'}
+
+async function deleteNews(id){if(!confirm('Delete this news permanently?'))return;await fetchAuth('/admin/news/'+id,{method:'DELETE'});showMsg('Deleted');loadNewsAdmin()}
+
+document.getElementById('newsForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var editId=document.getElementById('newsEditId').value;
+    var fd=new FormData();
+    fd.append('title',document.getElementById('newsTitle').value);
+    fd.append('description',document.getElementById('newsDescription').value);
+    fd.append('country',document.getElementById('newsCountry').value);
+    fd.append('category',document.getElementById('newsCategory').value);
+    var thumb=document.getElementById('newsThumbnail').files[0];
+    if(thumb)fd.append('thumbnail',thumb);
+    var imgs=document.getElementById('newsImages').files;
+    for(var i=0;i<imgs.length;i++){fd.append('images',imgs[i])}
+    
+    var btn=document.getElementById('newsSubmitBtn');
+    btn.disabled=true; btn.textContent='Processing...';
+    
+    var url=editId?API+'/admin/news/'+editId:API+'/admin/news';
+    var method=editId?'PUT':'POST';
+    
     try {
-        const data = await fetchAuth('/admin/news');   // fetchAuth already returns parsed JSON
-        allNews = Array.isArray(data) ? data : [];
-        const tbody = document.getElementById('newsTableBody');
-        if (!tbody) return;
-        if (!allNews.length) {
-            tbody.innerHTML = '<tr><td colspan="7">No news yet.</td></tr>';
-            return;
-        }
-        tbody.innerHTML = allNews.map(n => `
-            <tr>
-                <td>${n.thumbnailUrl ? `<img src="${n.thumbnailUrl}" style="width:60px;height:40px;object-fit:cover;border-radius:4px">` : '-'}</td>
-                <td>${escH(n.title)}</td>
-                <td>${n.category || 'General'}</td>
-                <td>${n.country || 'Rwanda'}</td>
-                <td>${n.likes || 0}</td>
-                <td>${new Date(n.createdAt).toLocaleDateString()}</td>
-                <td>
-                    <button class="btn btn-outline btn-xs" onclick="editNews('${n._id}')"><span class="material-symbols-outlined" style="font-size:0.6rem">edit</span></button>
-                    <button class="btn btn-danger btn-xs" onclick="deleteNews('${n._id}')"><span class="material-symbols-outlined" style="font-size:0.6rem">delete</span></button>
-                </td>
-            </tr>
-        `).join('');
-    } catch (e) { console.error(e); }
-}
-function cancelNewsEdit() {
-    newsEditMode = false;
-    document.getElementById('newsEditId').value = '';
-    document.getElementById('newsForm').reset();
-    document.getElementById('newsSubmitBtn').innerHTML = '<span class="material-symbols-outlined">add</span> Publish News';
-    document.getElementById('newsCancelBtn').style.display = 'none';
-}
-
-async function editNews(id) {
-    const news = allNews.find(n => n._id === id);
-    if (!news) return;
-    document.getElementById('newsEditId').value = news._id;
-    document.getElementById('newsTitle').value = news.title;
-    document.getElementById('newsDescription').value = news.description || '';
-    document.getElementById('newsCountry').value = news.country || 'Rwanda';
-    document.getElementById('newsCategory').value = news.category || 'General';
-    document.getElementById('newsSubmitBtn').innerHTML = '<span class="material-symbols-outlined">save</span> Update News';
-    document.getElementById('newsCancelBtn').style.display = 'inline-block';
-    newsEditMode = true;
-    document.getElementById('newsSection').scrollIntoView({ behavior: 'smooth' });
-}
-
-async function deleteNews(id) {
-    if (!confirm('Delete this news permanently?')) return;
-    await fetchAuth('/admin/news/' + id, { method: 'DELETE' });
-    loadNewsAdmin();
-}
-
-// Attach the listener safely, ensuring the form exists
-(function attachNewsFormListener() {
-    var newsForm = document.getElementById('newsForm');
-    if (!newsForm) { console.error('News form not found'); return; }
-    newsForm.addEventListener('submit', async function(e) {
-        e.preventDefault();   // extra safety, even with onsubmit return false
-        const formData = new FormData();
-        formData.append('title', document.getElementById('newsTitle').value.trim());
-        formData.append('description', document.getElementById('newsDescription').value.trim());
-        formData.append('country', document.getElementById('newsCountry').value.trim());
-        formData.append('category', document.getElementById('newsCategory').value);
-        const thumbFile = document.getElementById('newsThumbnail').files[0];
-        if (thumbFile) formData.append('thumbnail', thumbFile);
-        const imageFiles = document.getElementById('newsImages').files;
-        for (let i = 0; i < imageFiles.length; i++) {
-            formData.append('images', imageFiles[i]);
-        }
-        const editId = document.getElementById('newsEditId').value;
-        let url = API + '/admin/news';
-        let method = 'POST';
-        if (editId) {
-            url += '/' + editId;
-            method = 'PUT';
-        }
-        try {
-            const res = await fetch(url, {
-                method: method,
-                headers: { 'Authorization': 'Bearer ' + token },
-                body: formData
-            });
-            const data = await res.json();
-            if (data.success) {
-                showMsg(editId ? 'News updated!' : 'News published!');
-                cancelNewsEdit();
-                loadNewsAdmin();
-            } else {
-                showMsg(data.error || 'Failed', true);
-            }
-        } catch (err) { showMsg('Error: ' + err.message, true); }
-    });
-})();
-// Helper to format text in news description (similar to upload description)
-function formatNewsText(cmd) {
-    var ta = document.getElementById('newsDescription');
-    var s = ta.selectionStart, e = ta.selectionEnd, v = ta.value, r = '';
-    switch(cmd) {
-        case 'bold': r = '<b>'+v.substring(s,e)+'</b>'; break;
-        case 'italic': r = '<i>'+v.substring(s,e)+'</i>'; break;
-        case 'underline': r = '<u>'+v.substring(s,e)+'</u>'; break;
-        case 'h2': r = '<h2>'+v.substring(s,e)+'</h2>'; break;
+        var res=await fetch(url,{method:method,headers:{'Authorization':'Bearer '+token},body:fd});
+        var d=await res.json();
+        if(d.success){showMsg(editId?'Updated!':'Published!');cancelNewsEdit();loadNewsAdmin()}else{showMsg(d.error||'Failed',true)}
+    } catch(err) {
+        showMsg('Network Error',true);
     }
-    ta.value = v.substring(0,s)+r+v.substring(e);
-    ta.focus();
-}
+    btn.disabled=false;
+    btn.innerHTML=editId?'<span class="material-symbols-outlined">save</span> Update News':'<span class="material-symbols-outlined">add</span> Publish News';
+});
+
+function logout(){localStorage.removeItem('token');window.location.href='/'}
+checkAuth();
 </script>
 </body>
 </html>
