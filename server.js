@@ -15,6 +15,7 @@ const cloudinary = require('cloudinary').v2;
 const app = express();
 
 app.use(cors());
+app.use(require('compression')());
 app.use(express.json({ limit: '200mb' }));
 
 // Create folders (still useful for thumbnail/trailer local copies if upload fails)
