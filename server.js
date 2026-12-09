@@ -984,6 +984,7 @@ app.delete('/api/admin/news/:id', authMiddleware, headAdminMiddleware, async (re
 });
 // Health check for Railway
 app.get('/health', (req, res) => { res.status(200).send('OK'); });
+app.get('/api', (req, res) => { res.json({ status: 'OK', message: 'API is working' }); });
 // YouTube latest video
 app.get('/api/youtube/latest', async (req, res) => {
     try {
