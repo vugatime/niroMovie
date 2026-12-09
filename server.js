@@ -28,7 +28,7 @@ app.use('/uploads', express.static(UPLOAD_ROOT));
 });
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/agnews')
+mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
     .then(() => console.log('MongoDB Connected - Deploy v11 - ' + new Date().toISOString()))
     .catch(err => console.log('MongoDB Error:', err));
 
@@ -1195,11 +1195,25 @@ app.get('/series/:id', async (req, res) => {
 });
 // ========== START ==========
 if (require.main === module) {
-    createAdmins().then(() => {
-        const PORT = process.env.PORT || 3000;
-        const server = app.listen(PORT, '0.0.0.0', () => { console.log('\nAGASOBANUYE MOVIES | AGNEWS\nPort: ' + PORT + '\nAdmin: agasobanuyenews@gmail.com\nVersion: v11 - Cloudinary videos\n'); });
-        process.on('SIGTERM', () => { server.close(() => { process.exit(0); }); });
-        process.on('SIGINT', () => { server.close(() => { process.exit(0); }); });
+    // Wait for MongoDB to connect before starting the server
+    mongoose.connection.once('open', () => {
+        console.log('MongoDB connection open. Starting server...');
+        createAdmins().then(() => {
+            const PORT = process.env.PORT || 3000;
+            const server = app.listen(PORT, '0.0.0.0', () => {
+                console.log('\nAGASOBANUYE MOVIES | AGNEWS');
+                console.log('Port: ' + PORT);
+                console.log('Admin: agasobanuyenews@gmail.com');
+                console.log('Version: v11 - Cloudinary videos');
+            });
+            process.on('SIGTERM', () => { server.close(() => { process.exit(0); }); });
+            process.on('SIGINT', () => { server.close(() => { process.exit(0); }); });
+        }).catch(err => console.log('createAdmins error:', err.message));
+    });
+
+    // Catch connection errors
+    mongoose.connection.on('error', (err) => {
+        console.log('MongoDB connection error:', err.message);
     });
 } else {
     createAdmins().catch(err => console.log('createAdmins error:', err.message));
